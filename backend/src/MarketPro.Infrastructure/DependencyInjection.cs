@@ -13,7 +13,7 @@ public static class DependencyInjection
         var cs = config.GetConnectionString("Default")
                  ?? "Server=(localdb)\\MSSQLLocalDB;Database=MarketProDb;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(cs));
+        services.AddDbContext<AppDbContext>(opt => opt.UseNpgsql(cs));
         services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
         return services;
     }
