@@ -15,18 +15,36 @@
             "outputPath": "dist/marketpro",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
-            "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["src/styles.scss"],
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.scss"
+            ],
             "scripts": []
           },
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "1mb", "maximumError": "2mb" }
+                {
+                  "type": "initial",
+                  "maximumWarning": "1mb",
+                  "maximumError": "2mb"
+                }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "outputPath": "dist/marketpro"
             },
             "development": {
               "optimization": false,
@@ -39,11 +57,17 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
-            "production": { "buildTarget": "marketpro:build:production" },
-            "development": { "buildTarget": "marketpro:build:development" }
+            "production": {
+              "buildTarget": "marketpro:build:production"
+            },
+            "development": {
+              "buildTarget": "marketpro:build:development"
+            }
           },
           "defaultConfiguration": "development",
-          "options": { "port": 4200 }
+          "options": {
+            "port": 4200
+          }
         }
       }
     }
