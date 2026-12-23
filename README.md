@@ -1,3 +1,5 @@
+> **Superseded.** This is the first cut of the POS. The maintained version is [market-pro-pos](https://github.com/Shaker-Emad1/market-pro-pos). This repository is archived and kept for history.
+
 # Market Pro POS — نظام  بيع للسوبرماركت
 
 <div align="center">
